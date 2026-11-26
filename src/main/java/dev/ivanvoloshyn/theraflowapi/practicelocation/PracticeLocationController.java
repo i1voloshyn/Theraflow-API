@@ -39,7 +39,7 @@ public class PracticeLocationController {
             @AuthenticationPrincipal TheraflowUser user
     ) {
         var response = locationService.getAll(user.getAccountId());
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @DeleteMapping
