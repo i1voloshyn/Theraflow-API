@@ -1,7 +1,8 @@
-package dev.ivanvoloshyn.theraflowapi.therapist;
+package dev.ivanvoloshyn.theraflowapi.therapist.model;
 
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentSlot;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -49,9 +50,13 @@ public class Therapist {
     @Setter
     private Account account;
 
-    @OneToMany(mappedBy = "therapist", cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "therapist", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     @Setter(value = AccessLevel.NONE)
     private Set<PracticeLocation> locations = new HashSet<>();
+
+    @OneToOne(mappedBy = "therapist", cascade = CascadeType.PERSIST)
+    @Setter
+    private AppointmentSlot appointmentSlot;
 
     public Therapist(String firstName, String lastName, String licenseNumber, String professionalTitle) {
         this.firstName = firstName;
@@ -64,6 +69,11 @@ public class Therapist {
         if (locations.add(location)) {
             location.setTherapist(this);
         }
+    }
+
+    public void addAppointmentSlot(AppointmentSlot slot) {
+        this.appointmentSlot = slot;
+        slot.setTherapist(this);
     }
 
 }

@@ -5,7 +5,7 @@ import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
 import dev.ivanvoloshyn.theraflowapi.fixtures.PracticeLocationTestFixtures;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.dto.PracticeLocationResponse;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
-import dev.ivanvoloshyn.theraflowapi.therapist.Therapist;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistService;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistTestBuilder;
 import org.junit.jupiter.api.DisplayName;

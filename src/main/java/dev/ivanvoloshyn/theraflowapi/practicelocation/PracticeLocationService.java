@@ -3,7 +3,7 @@ package dev.ivanvoloshyn.theraflowapi.practicelocation;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.dto.PracticeLocationRequest;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.dto.PracticeLocationResponse;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
-import dev.ivanvoloshyn.theraflowapi.therapist.Therapist;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

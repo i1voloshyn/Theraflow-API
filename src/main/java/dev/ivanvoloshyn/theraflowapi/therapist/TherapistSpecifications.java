@@ -1,6 +1,7 @@
 package dev.ivanvoloshyn.theraflowapi.therapist;
 
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import jakarta.persistence.criteria.Join;
 import org.springframework.data.jpa.domain.Specification;
 

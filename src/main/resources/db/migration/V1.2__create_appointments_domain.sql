@@ -1,13 +1,12 @@
 CREATE TABLE appointment_slots
 (
-    id                     SERIAL,
     therapist_id           UUID                     NOT NULL UNIQUE,
     duration_minutes       SMALLINT                 NOT NULL,
     break_duration_minutes SMALLINT                 NOT NULL,
     created_at             TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at             TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT pk_appointment_slot PRIMARY KEY (id),
+    CONSTRAINT pk_appointment_slot PRIMARY KEY (therapist_id),
     CONSTRAINT fk_appointment_slot_therapists FOREIGN KEY (therapist_id) REFERENCES therapists (id),
     CONSTRAINT ck_duration_minutes_is_positive CHECK (duration_minutes > 0),
     CONSTRAINT ck_break_duration_minutes_is_positive CHECK (break_duration_minutes > 0)
