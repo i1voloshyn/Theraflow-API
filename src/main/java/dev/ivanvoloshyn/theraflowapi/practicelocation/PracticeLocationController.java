@@ -29,8 +29,9 @@ public class PracticeLocationController {
     public ResponseEntity<PracticeLocationResponse> addLocation(
             @Valid @RequestBody PracticeLocationRequest request,
             @AuthenticationPrincipal TheraflowUser user
-    ) {
-        var response = locationService.addPracticeLocation(request, user.getAccountId());
+    ) {                                                                                     //Error here
+        var response = locationService.addPracticeLocation(request, user.getAccountId());  // it is possible now to add PracticeLocation
+                                                                                            // with Guardian type account
         return ResponseEntity.status(HttpStatus.CREATED).body(response); // created() with location header ????
     }
 

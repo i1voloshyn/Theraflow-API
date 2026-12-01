@@ -1,13 +1,11 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem.dto;
 
-import jakarta.validation.constraints.Positive;
-
 import java.time.Duration;
 
-public record AppointmentSlotRequest(
-        @Positive
+public record AppointmentRuleRequest(
+       // @Positive
         Duration duration,
-        @Positive
+       // @Positive
         Duration breakDuration
 ) {
 }

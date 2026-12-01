@@ -1,7 +1,7 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem;
 
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentSlotRequest;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentSlotResponse;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
 import dev.ivanvoloshyn.theraflowapi.security.model.TheraflowUser;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,15 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/appointment-slots")
-public class AppointmentSlotController {
-    private final AppointmentSlotService appointmentSlotService;
+public class AppointmentRuleController {
+    private final AppointmentRuleService appointmentRuleService;
 
     @PostMapping
-    public ResponseEntity<AppointmentSlotResponse> addSlot(
-            @Valid @RequestBody AppointmentSlotRequest request,
+    public ResponseEntity<AppointmentRuleResponse> addSlot(
+            @Valid @RequestBody AppointmentRuleRequest request,
             @AuthenticationPrincipal TheraflowUser user
     ) {
-        AppointmentSlotResponse response = appointmentSlotService.addAppointmentSlot(user.getAccountId(), request);
+        AppointmentRuleResponse response = appointmentRuleService.addAppointmentRule(user.getAccountId(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

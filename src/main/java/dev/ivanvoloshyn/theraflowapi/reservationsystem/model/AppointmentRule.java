@@ -23,8 +23,8 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
-@Table(name = "appointment_slots")
-public class AppointmentSlot {
+@Table(name = "appointment_rules")
+public class AppointmentRule {
     @Id
     @Setter(AccessLevel.NONE)
     private UUID id;

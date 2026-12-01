@@ -2,7 +2,7 @@ package dev.ivanvoloshyn.theraflowapi.therapist.model;
 
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentSlot;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -56,7 +56,7 @@ public class Therapist {
 
     @OneToOne(mappedBy = "therapist", cascade = CascadeType.PERSIST)
     @Setter
-    private AppointmentSlot appointmentSlot;
+    private AppointmentRule appointmentRule;
 
     public Therapist(String firstName, String lastName, String licenseNumber, String professionalTitle) {
         this.firstName = firstName;
@@ -71,9 +71,9 @@ public class Therapist {
         }
     }
 
-    public void addAppointmentSlot(AppointmentSlot slot) {
-        this.appointmentSlot = slot;
-        slot.setTherapist(this);
+    public void addAppointmentRule(AppointmentRule rule) {
+        this.appointmentRule = rule;
+        rule.setTherapist(this);
     }
 
 }

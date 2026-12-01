@@ -4,8 +4,8 @@ import dev.ivanvoloshyn.theraflowapi.TestContainerConfiguration;
 import dev.ivanvoloshyn.theraflowapi.account.AccountRepository;
 import dev.ivanvoloshyn.theraflowapi.account.AccountTestBuilder;
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentSlotRequest;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentSlot;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistRepository;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistService;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistTestBuilder;
@@ -27,13 +27,13 @@ import static org.mockito.Mockito.when;
 @ActiveProfiles("test")
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({TestContainerConfiguration.class, AppointmentSlotService.class, AppointmentSlotMapperImpl.class})
+@Import({TestContainerConfiguration.class, AppointmentRuleService.class, AppointmentSlotMapperImpl.class})
 class AppointmentSlotServiceDataJpaTest {
 
     @Autowired
-    private AppointmentSlotService appointmentSlotService;
+    private AppointmentRuleService appointmentSlotService;
     @Autowired
-    private AppointmentSlotRepository appointmentSlotRepository;
+    private AppointmentRuleRepository appointmentSlotRepository;
     @Autowired
     private AccountRepository accountRepository;
     @Autowired
@@ -51,16 +51,16 @@ class AppointmentSlotServiceDataJpaTest {
         therapist = therapistRepository.saveAndFlush(therapist);
         when(therapistService.findTherapistByAccountId(account.getId())).thenReturn(therapist);
 
-        AppointmentSlotRequest request = new AppointmentSlotRequest(
+        AppointmentRuleRequest request = new AppointmentRuleRequest(
                 Duration.ofMinutes(50), Duration.ofMinutes(10));
 
-        appointmentSlotService.addAppointmentSlot(account.getId(), request);
+        appointmentSlotService.addAppointmentRule(account.getId(), request);
         entityManager.flush();
         entityManager.clear();
 
-        AppointmentSlot savedSlot = appointmentSlotRepository.findById(therapist.getId()).orElseThrow();
+        AppointmentRule savedSlot = appointmentSlotRepository.findById(therapist.getId()).orElseThrow();
         assertThat(savedSlot)
-                .extracting(AppointmentSlot::getDuration, AppointmentSlot::getBreakDuration)
+                .extracting(AppointmentRule::getDuration, AppointmentRule::getBreakDuration)
                 .containsExactly(Duration.ofMinutes(50), Duration.ofMinutes(10));
         assertThat(savedSlot.getTherapist().getId()).isEqualTo(therapist.getId());
     }

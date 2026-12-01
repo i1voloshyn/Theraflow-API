@@ -67,7 +67,7 @@ class PracticeLocationControllerTest {
         when(locationService.addPracticeLocation(request, ACCOUNT_ID)).thenReturn(expectedResponse);
 
         MvcResult result = mockMvc.perform(post(PRACTICE_LOCATIONS_ENDPOINT)
-                        .with(user(authenticatedTherapist()))
+                        .with(user(authenticatedGuardian())) // AND THIS IS BAD
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -90,7 +90,7 @@ class PracticeLocationControllerTest {
     void addLocation_whenServiceDeniesAccess_returnsForbidden() throws Exception {
         PracticeLocationRequest request = PracticeLocationTestFixtures.validRequest();
         when(locationService.addPracticeLocation(request, ACCOUNT_ID))
-                .thenThrow(new PermissionException(ErrorCode.ACCESS_DENIED));
+                .thenThrow(new PermissionException(ErrorCode.ACCESS_DENIED));  //something is bad here
 
         MvcResult result = mockMvc.perform(post(PRACTICE_LOCATIONS_ENDPOINT)
                         .with(user(authenticatedTherapist()))
@@ -108,5 +108,9 @@ class PracticeLocationControllerTest {
 
     private TheraflowUser authenticatedTherapist() {
         return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.THERAPIST, AccountStatus.ACTIVE);
+    }
+
+    private TheraflowUser authenticatedGuardian() {
+        return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.GUARDIAN, AccountStatus.ACTIVE);
     }
 }
