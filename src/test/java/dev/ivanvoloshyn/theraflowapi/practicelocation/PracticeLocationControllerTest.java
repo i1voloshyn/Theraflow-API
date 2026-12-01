@@ -28,6 +28,7 @@ import java.util.UUID;
 
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_EMAIL;
+import static dev.ivanvoloshyn.theraflowapi.fixtures.TestTheraflowUser.authenticatedGuardian;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -110,7 +111,5 @@ class PracticeLocationControllerTest {
         return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.THERAPIST, AccountStatus.ACTIVE);
     }
 
-    private TheraflowUser authenticatedGuardian() {
-        return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.GUARDIAN, AccountStatus.ACTIVE);
-    }
+
 }

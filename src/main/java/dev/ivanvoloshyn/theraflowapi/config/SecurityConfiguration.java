@@ -45,6 +45,7 @@ public class SecurityConfiguration {
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/therapists/{id}")
                         .permitAll()
+                        .requestMatchers("/api/v1/appointment-rules").hasAuthority("THERAPIST")
                         .anyRequest()
                         .authenticated())
                 .sessionManagement(session ->

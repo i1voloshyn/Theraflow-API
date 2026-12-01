@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/v1/appointment-slots")
+@RequestMapping("/api/v1/appointment-rules")
 public class AppointmentRuleController {
     private final AppointmentRuleService appointmentRuleService;
 
     @PostMapping
-    public ResponseEntity<AppointmentRuleResponse> addSlot(
+    public ResponseEntity<AppointmentRuleResponse> addRule(
             @Valid @RequestBody AppointmentRuleRequest request,
             @AuthenticationPrincipal TheraflowUser user
     ) {
