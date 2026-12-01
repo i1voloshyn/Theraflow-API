@@ -11,4 +11,8 @@ public class TestTheraflowUser {
     public static TheraflowUser authenticatedGuardian() {
         return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.GUARDIAN, AccountStatus.ACTIVE);
     }
+
+    public static TheraflowUser authenticatedTherapist() {
+        return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.THERAPIST, AccountStatus.ACTIVE);
+    }
 }

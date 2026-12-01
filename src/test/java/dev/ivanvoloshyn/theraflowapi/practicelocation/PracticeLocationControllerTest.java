@@ -1,7 +1,5 @@
 package dev.ivanvoloshyn.theraflowapi.practicelocation;
 
-import dev.ivanvoloshyn.theraflowapi.account.dto.AccountStatus;
-import dev.ivanvoloshyn.theraflowapi.account.dto.AccountType;
 import dev.ivanvoloshyn.theraflowapi.config.SecurityConfiguration;
 import dev.ivanvoloshyn.theraflowapi.exception.exceptions.PermissionException;
 import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
@@ -12,7 +10,6 @@ import dev.ivanvoloshyn.theraflowapi.practicelocation.dto.PracticeLocationReques
 import dev.ivanvoloshyn.theraflowapi.practicelocation.dto.PracticeLocationResponse;
 import dev.ivanvoloshyn.theraflowapi.security.SecurityErrorHandler;
 import dev.ivanvoloshyn.theraflowapi.security.UserDetailsServiceImpl;
-import dev.ivanvoloshyn.theraflowapi.security.model.TheraflowUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,8 +24,8 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.UUID;
 
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
-import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_EMAIL;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.TestTheraflowUser.authenticatedGuardian;
+import static dev.ivanvoloshyn.theraflowapi.fixtures.TestTheraflowUser.authenticatedTherapist;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -106,10 +103,5 @@ class PracticeLocationControllerTest {
         assertThat(error.code()).isEqualTo(ErrorCode.ACCESS_DENIED);
         verify(locationService).addPracticeLocation(request, ACCOUNT_ID);
     }
-
-    private TheraflowUser authenticatedTherapist() {
-        return new TheraflowUser(ACCOUNT_ID, DEFAULT_EMAIL, null, AccountType.THERAPIST, AccountStatus.ACTIVE);
-    }
-
 
 }

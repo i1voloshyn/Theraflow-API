@@ -40,7 +40,7 @@ import java.util.function.Supplier;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.CORRECT_PASSWORD;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_EMAIL;
-import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.RANDOM_UUID;
+import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.ArgumentMatchers.any;
@@ -85,14 +85,14 @@ class PasswordSignInServiceTest {
         ReflectionTestUtils.setField(account, "id", ACCOUNT_ID);
         account.setAuthIdentity(new AuthIdentity(AuthProvider.PASSWORD, DEFAULT_EMAIL, DEFAULT_EMAIL, "password-hash"));
         TheraflowUser user = authenticatedUser();
-        String rawRefreshToken = RANDOM_UUID.toString();
+        String rawRefreshToken = DEFAULT_UUID.toString();
         RefreshToken refreshToken = new RefreshToken("refresh-token-hash", clock.instant().plusSeconds(3600));
 
         when(authenticationManager.authenticate(any(Authentication.class)))
                 .thenReturn(UsernamePasswordAuthenticationToken.authenticated(user, null, user.getAuthorities()));
         mockLockedSignInAccount(account);
         when(jwtAuthTokenProvider.generateAccessToken(any(TheraflowUser.class))).thenReturn("access-token");
-        when(uuidSupplier.get()).thenReturn(RANDOM_UUID);
+        when(uuidSupplier.get()).thenReturn(DEFAULT_UUID);
         when(uuidTokenProvider.buildRefreshToken(rawRefreshToken)).thenReturn(refreshToken);
 
         JwtPair response = authenticationService.signIn(request);
@@ -230,12 +230,12 @@ class PasswordSignInServiceTest {
         when(uuidTokenProvider.hashToken(rawToken)).thenReturn("previous-token-hash");
         mockLockedRefreshTokenLookup(previousToken);
         when(jwtAuthTokenProvider.generateAccessToken(any(TheraflowUser.class))).thenReturn("new-access-token");
-        when(uuidSupplier.get()).thenReturn(RANDOM_UUID);
-        when(uuidTokenProvider.buildRefreshToken(RANDOM_UUID.toString())).thenReturn(replacementToken);
+        when(uuidSupplier.get()).thenReturn(DEFAULT_UUID);
+        when(uuidTokenProvider.buildRefreshToken(DEFAULT_UUID.toString())).thenReturn(replacementToken);
 
         JwtPair response = authenticationService.rotateTokens(rawToken);
 
-        assertThat(response).isEqualTo(new JwtPair("new-access-token", RANDOM_UUID.toString()));
+        assertThat(response).isEqualTo(new JwtPair("new-access-token", DEFAULT_UUID.toString()));
         assertThat(previousToken.isRevoked()).isTrue();
         assertThat(replacementToken.isRevoked()).isFalse();
         assertThat(account.getRefreshTokens()).containsExactlyInAnyOrder(previousToken, replacementToken);
@@ -258,7 +258,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
 
         when(uuidTokenProvider.hashToken(rawToken)).thenReturn("token-hash");
         when(refreshTokenRepository.findAccountIdByTokenHash("token-hash")).thenReturn(Optional.empty());
@@ -279,7 +279,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error1() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
         RefreshToken token = new RefreshToken("token-hash", clock.instant().plusSeconds(60));
         token.setRevoked(true);
 
@@ -302,7 +302,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error2() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
         RefreshToken token = new RefreshToken("token-hash", clock.instant().minusSeconds(1));
 
         when(uuidTokenProvider.hashToken(rawToken)).thenReturn("token-hash");
@@ -325,7 +325,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error3() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
         RefreshToken token = new RefreshToken("token-hash", clock.instant());
 
         when(uuidTokenProvider.hashToken(rawToken)).thenReturn("token-hash");
@@ -349,7 +349,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error4() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
         Account account = new Account(AccountType.THERAPIST, AccountStatus.DISABLED);
         RefreshToken token = new RefreshToken("token-hash", clock.instant().plusSeconds(60));
         account.addRefreshToken(token);
@@ -376,7 +376,7 @@ class PasswordSignInServiceTest {
             """)
     @Test
     void rotateTokens_error5() {
-        String rawToken = RANDOM_UUID.toString();
+        String rawToken = DEFAULT_UUID.toString();
         Account account = AccountTestBuilder.therapistUnverifiedAccount();
         RefreshToken token = new RefreshToken("token-hash", clock.instant().plusSeconds(60));
         account.addRefreshToken(token);

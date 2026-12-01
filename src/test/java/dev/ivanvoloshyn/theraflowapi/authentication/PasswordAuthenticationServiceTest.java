@@ -42,7 +42,7 @@ import java.util.function.Supplier;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.CORRECT_PASSWORD;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_EMAIL;
-import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.RANDOM_UUID;
+import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.DEFAULT_UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.Mockito.inOrder;
@@ -219,7 +219,7 @@ class PasswordAuthenticationServiceTest {
     void requestPasswordReset_success() {
         Account account = AccountTestBuilder.therapistVerifiedAccount();
         String email = DEFAULT_EMAIL;
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         PasswordResetToken resetToken = new PasswordResetToken(tokenHash,
                 clock.instant().plusSeconds(3600));
@@ -227,7 +227,7 @@ class PasswordAuthenticationServiceTest {
         PasswordResetRequestEvent resetRequestEvent = new PasswordResetRequestEvent(DEFAULT_EMAIL, rawResetToken);
 
         when(accountService.findByEmailAndProvider(email, AuthProvider.PASSWORD)).thenReturn(account);
-        when(uuidSupplier.get()).thenReturn(RANDOM_UUID);
+        when(uuidSupplier.get()).thenReturn(DEFAULT_UUID);
         when(uuidTokenProvider.buildPasswordResetToken(rawResetToken)).thenReturn(resetToken);
 
         authenticationService.requestPasswordReset(DEFAULT_EMAIL);
@@ -247,7 +247,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void validatePasswordResetLink_error() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         PasswordResetToken expiredToken = new PasswordResetToken(tokenHash,
                 clock.instant().minusSeconds(1));
@@ -268,7 +268,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void validatePasswordResetLink_success() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         PasswordResetToken resetToken = new PasswordResetToken(tokenHash,
                 clock.instant().plusSeconds(3600));
@@ -291,7 +291,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void confirmPasswordReset_success() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         String newPasswordHash = "new-password-hash";
         ConfirmPasswordResetRequest request = new ConfirmPasswordResetRequest(
@@ -328,7 +328,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void confirmPasswordReset_error1() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         ConfirmPasswordResetRequest request = new ConfirmPasswordResetRequest(
                 rawResetToken, CORRECT_PASSWORD, CORRECT_PASSWORD);
@@ -362,7 +362,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void confirmPasswordReset_error2() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         ConfirmPasswordResetRequest request = new ConfirmPasswordResetRequest(
                 rawResetToken, CORRECT_PASSWORD, CORRECT_PASSWORD);
@@ -394,7 +394,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void confirmPasswordReset_error3() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "unknown-token-hash";
         ConfirmPasswordResetRequest request = new ConfirmPasswordResetRequest(
                 rawResetToken, CORRECT_PASSWORD, CORRECT_PASSWORD);
@@ -417,7 +417,7 @@ class PasswordAuthenticationServiceTest {
             """)
     @Test
     void confirmPasswordReset_error4() {
-        String rawResetToken = RANDOM_UUID.toString();
+        String rawResetToken = DEFAULT_UUID.toString();
         String tokenHash = "valid-token-hash";
         ConfirmPasswordResetRequest request = new ConfirmPasswordResetRequest(
                 rawResetToken, CORRECT_PASSWORD, CORRECT_PASSWORD);

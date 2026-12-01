@@ -1,8 +1,10 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem;
 
 import dev.ivanvoloshyn.theraflowapi.config.SecurityConfiguration;
+import dev.ivanvoloshyn.theraflowapi.fixtures.Constants;
 import dev.ivanvoloshyn.theraflowapi.jwt.JwtAuthTokenProvider;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
 import dev.ivanvoloshyn.theraflowapi.security.SecurityErrorHandler;
 import dev.ivanvoloshyn.theraflowapi.security.UserDetailsServiceImpl;
 import org.junit.jupiter.api.DisplayName;
@@ -17,9 +19,12 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 
+import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
 import static dev.ivanvoloshyn.theraflowapi.fixtures.TestTheraflowUser.authenticatedGuardian;
-import static org.mockito.Mockito.verify;
+import static dev.ivanvoloshyn.theraflowapi.fixtures.TestTheraflowUser.authenticatedTherapist;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -57,9 +62,33 @@ class AppointmentRuleControllerTest {
         verifyNoInteractions(appointmentRuleService);
     }
 
+    @DisplayName("""
+            addRule
+            SHOULD return CREATED
+            WITH AppointmentRuleResponse
+            """)
+    @Test
+    void addRule_success() throws Exception {
+        when(appointmentRuleService.addAppointmentRule(ACCOUNT_ID, request())).thenReturn(response());
+        mockMvc.perform(post(APPOINTMENT_RULE_ENDPOINT)
+                        .with(user(authenticatedTherapist()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request())))
+                .andExpect(status().isCreated())
+                .andExpect(result -> {
+                    AppointmentRuleResponse actual
+                            = objectMapper.readValue(result.getResponse().getContentAsString(),
+                            AppointmentRuleResponse.class);
+                    assertThat(actual).isEqualTo(response());
+                });
+    }
+
     private AppointmentRuleRequest request() {
         return new AppointmentRuleRequest(Duration.ofMinutes(45), Duration.ofMinutes(15));
     }
 
+    private AppointmentRuleResponse response() {
+        return new AppointmentRuleResponse(Constants.DEFAULT_UUID, Duration.ofMinutes(45), Duration.ofMinutes(15));
+    }
 
 }
