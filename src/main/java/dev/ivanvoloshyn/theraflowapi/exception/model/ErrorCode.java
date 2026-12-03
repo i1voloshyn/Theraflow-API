@@ -7,6 +7,12 @@ import java.io.Serializable;
 
 @Getter
 public enum ErrorCode {
+    //Appointment
+    APPOINTMENT_RULE_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "Appointment rule not found. An appointment rule is required to compute available slots."
+    ),
+
     AUTHENTICATION_FAILED(
             HttpStatus.UNAUTHORIZED,
             "Invalid email or password"),

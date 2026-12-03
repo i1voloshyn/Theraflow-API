@@ -1,5 +1,7 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem;
 
+import dev.ivanvoloshyn.theraflowapi.exception.exceptions.AppointmentException;
+import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
@@ -13,6 +15,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class AppointmentRuleService {
     private final AppointmentRuleRepository repository;
     private final TherapistService therapistService;
@@ -27,5 +30,15 @@ public class AppointmentRuleService {
         AppointmentRule savedRule = repository.save(appointmentRule);
 
         return mapper.toResponse(savedRule);
+    }
+
+    public AppointmentRule getAppointmentRule(UUID accountId) {
+        Therapist therapist = therapistService.findTherapistByAccountId(accountId);
+
+        var rule = therapist.getAppointmentRule();
+        if (rule==null) {
+            throw new AppointmentException(ErrorCode.APPOINTMENT_RULE_NOT_FOUND);
+        }
+        return rule;
     }
 }

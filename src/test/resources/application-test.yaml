@@ -15,7 +15,7 @@ spring:
 
   flyway:
     enabled: true
-    locations: "db.migration"
+    locations: db.migration
 
   jpa:
     show-sql: true

@@ -1,4 +1,4 @@
-CREATE TABLE appointment_slots
+CREATE TABLE appointment_rules
 (
     therapist_id           UUID                     NOT NULL UNIQUE,
     duration_minutes       SMALLINT                 NOT NULL,
@@ -23,7 +23,7 @@ $$ language plpgsql;
 
 CREATE TRIGGER trg_appointment_slots_updated_at
     BEFORE UPDATE
-    ON appointment_slots
+    ON appointment_rules
     FOR EACH ROW
 EXECUTE FUNCTION set_updated_at()
 ;
