@@ -12,6 +12,11 @@ CREATE TABLE appointment_rules
     CONSTRAINT ck_break_duration_minutes_is_positive CHECK (break_duration_minutes > 0)
 );
 
+CREATE TABLE availability_rules
+(
+
+);
+
 CREATE FUNCTION set_updated_at()
     RETURNS TRIGGER AS
 $$
