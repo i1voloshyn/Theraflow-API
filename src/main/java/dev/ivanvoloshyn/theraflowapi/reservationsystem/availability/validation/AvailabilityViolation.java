@@ -16,6 +16,12 @@ public enum AvailabilityViolation {
     LUNCH_OUTSIDE_AVAILABILITY_WINDOW(
             "Lunch period must be within the availability window."
     ),
+    START_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY(
+            "Start time should not be present for unavailable working day"
+    ),
+    END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY(
+            "End time should not be present for unavailable working day"
+    ),
     LUNCH_IS_PRESENT_FOR_UNAVAILABLE_DAY(
             "Lunch can not be present for unavailable day");
 

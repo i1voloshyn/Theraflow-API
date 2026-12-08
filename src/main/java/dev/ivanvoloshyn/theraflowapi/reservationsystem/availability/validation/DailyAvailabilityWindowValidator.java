@@ -20,11 +20,11 @@ public class DailyAvailabilityWindowValidator implements ConstraintValidator<Val
 
         List<DailyAvailabilityWindow> windows = request.windows();
         List<AvailabilityViolationNode> violations = new ArrayList<>();
-        for (int i = 0; i < windows.size(); i++) {
-            DailyAvailabilityWindow window = windows.get(i);
-            // available days
+        for (DailyAvailabilityWindow window : windows) {
             if (window.available()) {
                 validateAvailableDayWindowRequest(window, violations);
+            } else {
+                validateUnavailableDayRequest(window, violations);
             }
         }
 
@@ -51,22 +51,16 @@ public class DailyAvailabilityWindowValidator implements ConstraintValidator<Val
         }
     }
 
-
-    private void validWeekendRequest(List<DailyAvailabilityWindow> windows, ConstraintValidatorContext context) {
-        List<DailyAvailabilityWindow> weekends = windows.stream()
-                .filter(w -> !w.available())
-                .toList();
-
-        for (DailyAvailabilityWindow weekend : weekends) {
-            if (weekend.start()!=null || weekend.end()!=null || weekend.lunch()!=null) {
-                context.buildConstraintViolationWithTemplate(
-                                "Day " + weekend.day() + " is marked as unavailable, so it can not contain any working hours or lunch "
-                        )
-                        .addPropertyNode("windows")
-                        .inIterable()
-                        .addConstraintViolation();
-            }
+    private void validateUnavailableDayRequest(DailyAvailabilityWindow window, List<AvailabilityViolationNode> violations) {
+        if (window.start()!=null) {
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY));
         }
-
+        if (window.end()!=null) {
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY));
+        }
+        if (window.lunch()!=null) {
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_IS_PRESENT_FOR_UNAVAILABLE_DAY));
+        }
     }
+
 }
