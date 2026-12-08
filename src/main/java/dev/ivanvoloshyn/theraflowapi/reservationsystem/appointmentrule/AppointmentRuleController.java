@@ -1,7 +1,7 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule;
 
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleResponse;
 import dev.ivanvoloshyn.theraflowapi.security.model.TheraflowUser;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

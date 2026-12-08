@@ -1,8 +1,8 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule;
 
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleResponse;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model.AppointmentRule;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

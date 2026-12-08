@@ -1,4 +1,4 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.availability;
 
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.dto.WeeklyAvailabilityRequest;
 import dev.ivanvoloshyn.theraflowapi.security.model.TheraflowUser;

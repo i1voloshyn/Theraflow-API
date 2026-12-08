@@ -2,7 +2,7 @@ package dev.ivanvoloshyn.theraflowapi.therapist.model;
 
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model.AppointmentRule;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

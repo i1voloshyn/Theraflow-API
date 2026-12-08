@@ -1,6 +1,6 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule;
 
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model.AppointmentRule;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

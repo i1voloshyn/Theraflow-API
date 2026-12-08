@@ -1,6 +1,5 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.dto;
 
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.validation.ValidDailyAvailabilityBlock;
 import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.NotNull;
 

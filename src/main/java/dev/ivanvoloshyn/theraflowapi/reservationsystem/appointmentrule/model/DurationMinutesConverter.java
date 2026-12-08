@@ -1,4 +1,4 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem.model;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

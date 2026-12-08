@@ -41,7 +41,8 @@ public class DailyAvailabilityBlockValidator implements ConstraintValidator<Vali
                 context.buildConstraintViolationWithTemplate(
                                 "Day " + weekend.day() + " is marked as unavailable, so it can not contain any working hours or lunch "
                         )
-                        .addPropertyNode("Availability")
+                        .addPropertyNode("request")
+                        .inIterable()
                         .addConstraintViolation();
             }
         }

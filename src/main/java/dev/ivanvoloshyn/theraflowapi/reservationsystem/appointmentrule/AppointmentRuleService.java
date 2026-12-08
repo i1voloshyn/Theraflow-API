@@ -1,10 +1,10 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule;
 
 import dev.ivanvoloshyn.theraflowapi.exception.exceptions.AppointmentException;
 import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleRequest;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.dto.AppointmentRuleResponse;
-import dev.ivanvoloshyn.theraflowapi.reservationsystem.model.AppointmentRule;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleRequest;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleResponse;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model.AppointmentRule;
 import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistService;
 import lombok.RequiredArgsConstructor;

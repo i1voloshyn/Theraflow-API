@@ -1,4 +1,4 @@
-package dev.ivanvoloshyn.theraflowapi.reservationsystem.dto;
+package dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto;
 
 import java.time.Duration;
 import java.util.UUID;
