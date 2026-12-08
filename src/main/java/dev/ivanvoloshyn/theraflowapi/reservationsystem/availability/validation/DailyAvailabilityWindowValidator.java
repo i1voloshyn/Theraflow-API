@@ -37,29 +37,28 @@ public class DailyAvailabilityWindowValidator implements ConstraintValidator<Val
 
     private void validateAvailableDayWindowRequest(DailyAvailabilityWindow window, List<AvailabilityViolationNode> violations) {
         if (window.start().isAfter(window.end())) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.START_TIME_AFTER_END));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_NOT_AFTER_START));
         }
         if (window.start().equals(window.end())) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.START_TIME_EQUALS_END));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_NOT_AFTER_START));
         }
-        assert window.lunch()!=null; //??
         if (window.lunch().start().isAfter(window.end())) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_START_AFTER_END));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_END_NOT_AFTER_START));
         }
         if (window.lunch().start().isBefore(window.start())) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_OUTSIDE_AVAILABILITY_WINDOW));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_OUTSIDE_WORKING_HOURS));
         }
     }
 
     private void validateUnavailableDayRequest(DailyAvailabilityWindow window, List<AvailabilityViolationNode> violations) {
         if (window.start()!=null) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_NOT_ALLOWED_ON_UNAVAILABLE_DAYS));
         }
         if (window.end()!=null) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.END_TIME_IS_NOT_ALLOWED_ON_UNAVAILABLE_DAYS));
         }
         if (window.lunch()!=null) {
-            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_IS_PRESENT_FOR_UNAVAILABLE_DAY));
+            violations.add(new AvailabilityViolationNode(window.day(), AvailabilityViolation.LUNCH_NOT_ALLOWED_ON_UNAVAILABLE_DAYS));
         }
     }
 

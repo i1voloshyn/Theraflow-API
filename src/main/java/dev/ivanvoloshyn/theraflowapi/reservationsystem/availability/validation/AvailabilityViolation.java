@@ -1,30 +1,24 @@
 package dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.validation;
 
 public enum AvailabilityViolation {
-    START_TIME_AFTER_END(
-            "Start time must be earlier than end time."
+    END_TIME_NOT_AFTER_START(
+            "End time must be later than start time."
+    ),
+    LUNCH_END_NOT_AFTER_START(
+            "Lunch end time must be later than lunch start time."
     ),
 
-    START_TIME_EQUALS_END(
-            "Start time and end time cannot be equal."
+    LUNCH_OUTSIDE_WORKING_HOURS(
+            "Lunch must start and end within the working hours."
     ),
-
-    LUNCH_START_AFTER_END(
-            "Lunch start time must be earlier than lunch end time."
+    START_TIME_IS_NOT_ALLOWED_ON_UNAVAILABLE_DAYS(
+            "Start time must not be set on an unavailable day."
     ),
-
-    LUNCH_OUTSIDE_AVAILABILITY_WINDOW(
-            "Lunch period must be within the availability window."
+    END_TIME_IS_NOT_ALLOWED_ON_UNAVAILABLE_DAYS(
+            "End time must not be set on an unavailable day."
     ),
-    START_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY(
-            "Start time should not be present for unavailable working day"
-    ),
-    END_TIME_IS_PRESENT_FOR_UNAVAILABLE_DAY(
-            "End time should not be present for unavailable working day"
-    ),
-    LUNCH_IS_PRESENT_FOR_UNAVAILABLE_DAY(
-            "Lunch can not be present for unavailable day");
-
+    LUNCH_NOT_ALLOWED_ON_UNAVAILABLE_DAYS(
+            "Lunch must not be set on an unavailable day.");
     private final String message;
 
     AvailabilityViolation(String message) {
