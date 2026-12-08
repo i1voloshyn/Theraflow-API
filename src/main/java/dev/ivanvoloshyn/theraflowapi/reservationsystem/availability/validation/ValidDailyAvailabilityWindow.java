@@ -8,10 +8,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Constraint(validatedBy = DailyAvailabilityBlockValidator.class)
+@Constraint(validatedBy = DailyAvailabilityWindowValidator.class)
 @Target({ElementType.TYPE,ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ValidDailyAvailabilityBlock {
+public @interface ValidDailyAvailabilityWindow {
     String message() default "Time windows must be valid and must not overlap";
 
     Class<?>[] groups() default {};

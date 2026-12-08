@@ -1,5 +1,6 @@
 package dev.ivanvoloshyn.theraflowapi.exception;
 
+import dev.ivanvoloshyn.theraflowapi.exception.exceptions.AvailabilityRuleException;
 import dev.ivanvoloshyn.theraflowapi.exception.exceptions.PasswordPolicyException;
 import dev.ivanvoloshyn.theraflowapi.exception.exceptions.TheraflowApiException;
 import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
@@ -46,6 +47,20 @@ public class TheraflowExceptionControllerAdvice {
         return ResponseEntity
                 .status(error.status())
                 .body(error);
+    }
+
+    @ExceptionHandler(AvailabilityRuleException.class)
+    public ResponseEntity<ErrorResponse> handleAvailabilityRuleException(
+            AvailabilityRuleException ex, HttpServletRequest request
+    ) {
+        List<ValidationError> errors = ex.getViolations()
+                .stream().map(node -> new ValidationError(
+                        node.day().toString(),
+                        node.violation().name().toLowerCase(Locale.ROOT),
+                        node.violation().getMessage()
+                )).toList();
+        ErrorResponse error = errorResponse(request, ex.getErrorCode(), null, errors);
+        return ResponseEntity.status(error.status()).body(error);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

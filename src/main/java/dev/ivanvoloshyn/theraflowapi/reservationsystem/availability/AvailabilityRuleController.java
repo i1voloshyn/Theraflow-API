@@ -22,7 +22,7 @@ public class AvailabilityRuleController {
             @AuthenticationPrincipal TheraflowUser user
     ) {
 
-        System.out.println("Should be printed only with valid request");
+        System.out.println("Should be printed only with valid windows");
         return ResponseEntity.ok().build();
     }
 }

@@ -6,14 +6,14 @@ import jakarta.validation.constraints.NotNull;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-public record DailyAvailabilityWindows(
+public record DailyAvailabilityWindow(
         DayOfWeek day,
         boolean available,
         @NotNull
         LocalTime start,
         @NotNull
         LocalTime end,
-        @Nullable
+
         Lunch lunch
 ) {
 }

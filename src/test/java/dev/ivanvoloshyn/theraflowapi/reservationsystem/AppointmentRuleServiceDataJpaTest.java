@@ -6,6 +6,7 @@ import dev.ivanvoloshyn.theraflowapi.account.AccountTestBuilder;
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.exception.exceptions.AppointmentException;
 import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.AppointmentRuleMapperImpl;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.AppointmentRuleRepository;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.AppointmentRuleService;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.dto.AppointmentRuleRequest;
