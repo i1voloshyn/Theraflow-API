@@ -14,7 +14,18 @@ CREATE TABLE appointment_rules
 
 CREATE TABLE availability_rules
 (
+    id               UUID,
+    therapist_id     UUID                     NOT NULL,
+    available        BOOLEAN                  NOT NULL,
+    day_of_week      TEXT                     NOT NULL,
+    start_time       TIME,
+    end_time         TIME,
+    lunch_start_time TIME,
+    lunch_end_time   TIME,
+    created_at       TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
+    CONSTRAINT pk_availability_rules PRIMARY KEY (id),
+    CONSTRAINT fk_availability_rules_therapists FOREIGN KEY (therapist_id) REFERENCES therapists (id)
 );
 
 CREATE FUNCTION set_updated_at()

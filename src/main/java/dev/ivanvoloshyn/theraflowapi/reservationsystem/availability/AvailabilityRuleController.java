@@ -15,14 +15,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/availability-rules")
 public class AvailabilityRuleController {
+    private final AvailabilityRuleService service;
 
     @PostMapping
     public ResponseEntity<Void> createAvailabilityRules(
             @Valid @RequestBody WeeklyAvailabilityRequest request,
             @AuthenticationPrincipal TheraflowUser user
     ) {
-
-        System.out.println("Should be printed only with valid windows");
+        service.addAvailabilityRules(request, user.getAccountId());
         return ResponseEntity.ok().build();
     }
 }

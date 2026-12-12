@@ -6,8 +6,8 @@ import java.time.LocalTime;
 public record DailyAvailabilityWindow(
         DayOfWeek day,
         boolean available,
-        LocalTime start,
-        LocalTime end,
+        LocalTime startTime,
+        LocalTime endTime,
         Lunch lunch
 ) {
 }

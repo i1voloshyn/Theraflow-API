@@ -2,14 +2,14 @@ package dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.validation;
 
 public enum AvailabilityViolation {
     END_TIME_NOT_AFTER_START(
-            "End time must be later than start time."
+            "End time must be later than startTime time."
     ),
     LUNCH_END_NOT_AFTER_START(
-            "Lunch end time must be later than lunch start time."
+            "Lunch endTime time must be later than lunch startTime time."
     ),
 
     LUNCH_OUTSIDE_WORKING_HOURS(
-            "Lunch must start and end within the working hours."
+            "Lunch must startTime and endTime within the working hours."
     ),
     START_TIME_IS_NOT_ALLOWED_ON_UNAVAILABLE_DAYS(
             "Start time must not be set on an unavailable day."
