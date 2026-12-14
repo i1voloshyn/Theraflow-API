@@ -11,6 +11,10 @@ public enum ErrorCode {
             HttpStatus.BAD_REQUEST,
             "Provided availability rules conflict with business rules. Please, see errors for details" // message :(
     ),
+    AVAILABILITY_RULES_ALREADY_CREATED(
+            HttpStatus.CONFLICT,
+            "You have already created availability rules. Remove previous in order do add new one"
+    ),
     //Appointment
     APPOINTMENT_RULE_NOT_FOUND(
             HttpStatus.NOT_FOUND,

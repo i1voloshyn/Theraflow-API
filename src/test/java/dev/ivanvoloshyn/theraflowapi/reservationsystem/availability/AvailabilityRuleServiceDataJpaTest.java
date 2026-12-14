@@ -4,6 +4,8 @@ import dev.ivanvoloshyn.theraflowapi.TestContainerConfiguration;
 import dev.ivanvoloshyn.theraflowapi.account.AccountRepository;
 import dev.ivanvoloshyn.theraflowapi.account.AccountTestBuilder;
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
+import dev.ivanvoloshyn.theraflowapi.exception.exceptions.ResourceConflictException;
+import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.dto.DailyAvailabilityWindow;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.dto.Lunch;
 import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.dto.WeeklyAvailabilityRequest;
@@ -29,6 +31,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
@@ -67,6 +70,29 @@ class AvailabilityRuleServiceDataJpaTest {
         availabilityRuleService.addAvailabilityRules(request, account.getId());
         entityManager.flush();
         entityManager.clear();
+        Set<AvailabilityRule> actual = therapist.getAvailabilityRules();
+
+        assertThat(actual.size()).isEqualTo(7);
+    }
+
+    @DisplayName("""
+            addAvailabilityRules
+            WHEN rules are already present
+            SHOULD throw ResourceConflictException
+            """)
+    @Test
+    void addAvailabilityRules_whenRulesArePresent() {
+        WeeklyAvailabilityRequest request = createAvailabilityRulesRequest();
+
+        availabilityRuleService.addAvailabilityRules(request, account.getId());
+        entityManager.flush();
+        entityManager.clear();
+        //add second time
+        assertThatExceptionOfType(ResourceConflictException.class)
+                .isThrownBy(() -> availabilityRuleService.addAvailabilityRules(request, account.getId()))
+                .matches(ex -> ex.getErrorCode().equals(ErrorCode.AVAILABILITY_RULES_ALREADY_CREATED));
+
+
         Set<AvailabilityRule> actual = therapist.getAvailabilityRules();
 
         assertThat(actual.size()).isEqualTo(7);
