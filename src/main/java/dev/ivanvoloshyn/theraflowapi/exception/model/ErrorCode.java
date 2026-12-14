@@ -15,6 +15,10 @@ public enum ErrorCode {
             HttpStatus.CONFLICT,
             "You have already created availability rules. Remove previous in order do add new one"
     ),
+    AVAILABILITY_RULE_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "No availability rule exists for the requested day"
+    ),
     //Appointment
     APPOINTMENT_RULE_NOT_FOUND(
             HttpStatus.NOT_FOUND,
