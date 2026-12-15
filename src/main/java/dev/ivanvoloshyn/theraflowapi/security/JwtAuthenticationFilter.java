@@ -69,6 +69,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private void authenticate(HttpServletRequest request) {
         if (SecurityContextHolder.getContext().getAuthentication()!=null) {
+            var auth = SecurityContextHolder.getContext().getAuthentication();
             return;
         }
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
