@@ -5,7 +5,7 @@ import dev.ivanvoloshyn.theraflowapi.account.AccountRepository;
 import dev.ivanvoloshyn.theraflowapi.account.AccountTestBuilder;
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
-import dev.ivanvoloshyn.theraflowapi.therapist.Therapist;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistRepository;
 import dev.ivanvoloshyn.theraflowapi.therapist.TherapistTestBuilder;
 import jakarta.persistence.EntityManager;

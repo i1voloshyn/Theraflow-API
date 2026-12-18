@@ -7,6 +7,24 @@ import java.io.Serializable;
 
 @Getter
 public enum ErrorCode {
+    AVAILABILITY_WINDOW_CONFLICT(
+            HttpStatus.BAD_REQUEST,
+            "Provided availability rules conflict with business rules. Please, see errors for details" // message :(
+    ),
+    AVAILABILITY_RULES_ALREADY_CREATED(
+            HttpStatus.CONFLICT,
+            "You have already created availability rules. Remove previous in order do add new one"
+    ),
+    AVAILABILITY_RULE_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "No availability rule exists for the requested day"
+    ),
+    //Appointment
+    APPOINTMENT_RULE_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "Appointment rule not found. An appointment rule is required to compute available slots."
+    ),
+
     AUTHENTICATION_FAILED(
             HttpStatus.UNAUTHORIZED,
             "Invalid email or password"),
@@ -59,7 +77,7 @@ public enum ErrorCode {
 
     EMAIL_VERIFICATION_LINK_INVALID(
             HttpStatus.UNAUTHORIZED,
-            "The email verification link is broken or has expired. Please request a new verification email"),
+            "The email verification link is broken or has expired. Please windows a new verification email"),
     THERAPIST_NOT_FOUND(
             HttpStatus.NOT_FOUND,
             "No therapist profile exists for this account"),
@@ -97,7 +115,7 @@ public enum ErrorCode {
             "The requested sort property is not supported"),
     PASSWORD_RESET_TOKEN_INVALID(
             HttpStatus.BAD_REQUEST,
-            "The password reset link is invalid or has expired. Please request a new password reset link.");
+            "The password reset link is invalid or has expired. Please windows a new password reset link.");
 
     private final HttpStatus httpStatus;
     private final String message;

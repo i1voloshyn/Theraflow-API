@@ -5,6 +5,7 @@ import dev.ivanvoloshyn.theraflowapi.account.AccountRepository;
 import dev.ivanvoloshyn.theraflowapi.account.AccountTestBuilder;
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,9 @@
-package dev.ivanvoloshyn.theraflowapi.therapist;
+package dev.ivanvoloshyn.theraflowapi.therapist.model;
 
 import dev.ivanvoloshyn.theraflowapi.account.model.Account;
 import dev.ivanvoloshyn.theraflowapi.practicelocation.model.PracticeLocation;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.appointmentrule.model.AppointmentRule;
+import dev.ivanvoloshyn.theraflowapi.reservationsystem.availability.model.AvailabilityRule;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,6 +24,7 @@ import org.hibernate.generator.EventType;
 
 import java.time.Instant;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -49,9 +52,18 @@ public class Therapist {
     @Setter
     private Account account;
 
-    @OneToMany(mappedBy = "therapist", cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "therapist", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     @Setter(value = AccessLevel.NONE)
     private Set<PracticeLocation> locations = new HashSet<>();
+
+    @OneToMany(mappedBy = "therapist", fetch = FetchType.LAZY,cascade = CascadeType.PERSIST)
+    @Setter(AccessLevel.NONE)
+    private Set<AvailabilityRule> availabilityRules = new HashSet<>();
+
+    @OneToOne(mappedBy = "therapist", cascade = CascadeType.PERSIST)
+    @Setter
+    private AppointmentRule appointmentRule;
+
 
     public Therapist(String firstName, String lastName, String licenseNumber, String professionalTitle) {
         this.firstName = firstName;
@@ -64,6 +76,21 @@ public class Therapist {
         if (locations.add(location)) {
             location.setTherapist(this);
         }
+    }
+
+    public void addAppointmentRule(AppointmentRule rule) {
+        this.appointmentRule = rule;
+        rule.setTherapist(this);
+    }
+
+    public void addAvailabilityRules(List<AvailabilityRule> rules) {
+        rules.forEach(rule -> {
+                    if (availabilityRules.add(rule)) {
+                        rule.setTherapist(this);
+                    }
+                }
+        );
+        //maybe there is a better way to add collection of elements ???
     }
 
 }

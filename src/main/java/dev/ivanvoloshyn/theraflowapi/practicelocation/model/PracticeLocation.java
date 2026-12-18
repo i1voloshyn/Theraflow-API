@@ -1,6 +1,6 @@
 package dev.ivanvoloshyn.theraflowapi.practicelocation.model;
 
-import dev.ivanvoloshyn.theraflowapi.therapist.Therapist;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

@@ -8,6 +8,7 @@ import dev.ivanvoloshyn.theraflowapi.exception.exceptions.PermissionException;
 import dev.ivanvoloshyn.theraflowapi.exception.model.ErrorCode;
 import dev.ivanvoloshyn.theraflowapi.therapist.dto.TherapistRequest;
 import dev.ivanvoloshyn.theraflowapi.therapist.dto.TherapistResponse;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

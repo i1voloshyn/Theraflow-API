@@ -2,6 +2,7 @@ package dev.ivanvoloshyn.theraflowapi.therapist;
 
 import dev.ivanvoloshyn.theraflowapi.therapist.dto.TherapistRequest;
 import dev.ivanvoloshyn.theraflowapi.therapist.dto.TherapistResponse;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 

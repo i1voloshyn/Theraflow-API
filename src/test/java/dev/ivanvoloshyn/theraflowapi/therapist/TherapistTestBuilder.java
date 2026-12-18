@@ -1,6 +1,7 @@
 package dev.ivanvoloshyn.theraflowapi.therapist;
 
 import dev.ivanvoloshyn.theraflowapi.therapist.dto.TherapistRequest;
+import dev.ivanvoloshyn.theraflowapi.therapist.model.Therapist;
 
 public class TherapistTestBuilder {
 
