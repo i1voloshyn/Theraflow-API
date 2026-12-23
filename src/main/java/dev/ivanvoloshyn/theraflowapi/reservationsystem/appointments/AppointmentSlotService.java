@@ -26,8 +26,9 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class AppointmentSlotService {
+    //todo
+    // it should also exclude the appointments which are already booked but this is not implemented yet
 
-    private static final int MINIMUM_APPOINTMENTS_PERIOD = 4;// naming is not the best
     private static final ZoneId WARSAW_DEFAULT_ZONE_ID = ZoneId.of("Europe/Warsaw");
 
     List<ZonedDateTime> generateSlotsForTherapist(Therapist therapist, ZonedDateTime start, ZonedDateTime end) {
@@ -51,8 +52,16 @@ public class AppointmentSlotService {
                 LocalTime startTime = currentRule.getStartTime();
                 LocalTime endTime = currentRule.getEndTime();
                 while (startTime.isBefore(endTime)) {
-                    ZonedDateTime slot = ZonedDateTime.of(firstDate, startTime, WARSAW_DEFAULT_ZONE_ID);
-                    slots.add(slot);
+                    LocalTime slotEndTime = startTime.plus(duration);
+                    boolean overlapsLunch = currentRule.getLunchStartTime()!=null
+                            && startTime.isBefore(currentRule.getLunchEndTime())
+                            && slotEndTime.isAfter(currentRule.getLunchStartTime());
+
+                    if (!overlapsLunch) {
+                        ZonedDateTime slot = ZonedDateTime.of(firstDate, startTime, WARSAW_DEFAULT_ZONE_ID);
+                        slots.add(slot);
+                    }
+
                     startTime = startTime.plus(duration);
                 }
             }
@@ -62,6 +71,5 @@ public class AppointmentSlotService {
     }
 
 }
-
 
 
