@@ -17,9 +17,8 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
-import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 class AppointmentSlotServiceTest {
@@ -34,10 +33,12 @@ class AppointmentSlotServiceTest {
         Therapist therapist = TherapistTestBuilder.defaultTestTherapist();
         therapist.addAvailabilityRules(weeklyAvailabilityRequest());
         therapist.setAppointmentRule(appointmentRule());
-        ZonedDateTime start = ZonedDateTime.parse("2026-12-23T00:00:00+01:00[Europe/Warsaw]");
-        ZonedDateTime end = ZonedDateTime.parse("2026-12-27T23:59:59+01:00[Europe/Warsaw]");
 
-        List<ZonedDateTime> slots = appointmentSlotService.generateSlotsForTherapist(therapist, start, end);
+        LocalDate today = LocalDate.now(WARSAW_DEFAULT_ZONE_ID);
+        ZonedDateTime start = ZonedDateTime.of(today, LocalTime.MIDNIGHT, WARSAW_DEFAULT_ZONE_ID);
+        ZonedDateTime end = ZonedDateTime.of(today.plusDays(7), LocalTime.MIN, WARSAW_DEFAULT_ZONE_ID);
+
+        List<ZonedDateTime> slots = appointmentSlotService.getSlotsForTherapist(therapist, start, end);
 
         slots.forEach(System.out::println);
     }
@@ -52,7 +53,7 @@ class AppointmentSlotServiceTest {
         ZonedDateTime start = ZonedDateTime.of(today, LocalTime.MIDNIGHT, WARSAW_DEFAULT_ZONE_ID);
         ZonedDateTime end = ZonedDateTime.of(today.plusDays(1), LocalTime.MIN, WARSAW_DEFAULT_ZONE_ID);
 
-        List<ZonedDateTime> slots = appointmentSlotService.generateSlotsForTherapist(therapist, start, end);
+        List<ZonedDateTime> slots = appointmentSlotService.getSlotsForTherapist(therapist, start, end);
         List<ZonedDateTime> expectedSlots = List.of(
                 slot(today, 8),
                 slot(today, 9),
@@ -85,8 +86,8 @@ class AppointmentSlotServiceTest {
                 availabilityRule(DayOfWeek.WEDNESDAY, true),
                 availabilityRule(DayOfWeek.THURSDAY, true),
                 availabilityRule(DayOfWeek.FRIDAY, true),
-                availabilityRule(DayOfWeek.SATURDAY, true),
-                availabilityRule(DayOfWeek.SUNDAY, true)
+                availabilityRule(DayOfWeek.SATURDAY, false),
+                availabilityRule(DayOfWeek.SUNDAY, false)
         );
     }
 
