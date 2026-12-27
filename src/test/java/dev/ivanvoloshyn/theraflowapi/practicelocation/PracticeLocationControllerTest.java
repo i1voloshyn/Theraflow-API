@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.ObjectMapper;
 
+import java.time.Instant;
 import java.util.UUID;
 
 import static dev.ivanvoloshyn.theraflowapi.fixtures.Constants.ACCOUNT_ID;
@@ -61,7 +62,7 @@ class PracticeLocationControllerTest {
         PracticeLocationRequest request = PracticeLocationTestFixtures.validRequest();
         PracticeLocationResponse expectedResponse = new PracticeLocationResponse(
                 UUID.randomUUID(), request.name(), request.city(), request.street(), request.buildingNumber(),
-                request.unitNumber(), request.postalCode(), request.phoneNumber());
+                request.unitNumber(), request.postalCode(), request.phoneNumber(), Instant.now());
         when(locationService.addPracticeLocation(request, ACCOUNT_ID)).thenReturn(expectedResponse);
 
         MvcResult result = mockMvc.perform(post(PRACTICE_LOCATIONS_ENDPOINT)

@@ -28,6 +28,8 @@ public class TherapistService {
     private final TherapistMapper therapistMapper;
     private final TherapistRepository therapistRepository;
 
+    // probably here I will be needed an AppointmentSlotService
+
     @Transactional
     public TherapistResponse saveProfile(TherapistRequest request, UUID accountId) {
         Account account = accountService.findById(accountId);
@@ -59,6 +61,7 @@ public class TherapistService {
         return therapistMapper.toTherapistResponse(therapist);
     }
 
+    // better to show the therapist response with closest available slots or slots for a few next days like medlife app
     public Page<TherapistResponse> getAll(String city, Pageable pageable) {
         return therapistRepository.findAll(Specification.where(TherapistSpecifications.hasCity(city)), pageable)
                 .map(therapistMapper::toTherapistResponse);

@@ -44,7 +44,7 @@ public class AppointmentRule {
     private Instant updatedAt;
 
     @MapsId
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "therapist_id")
     private Therapist therapist;
 }

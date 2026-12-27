@@ -56,7 +56,9 @@ public class Therapist {
     @Setter(value = AccessLevel.NONE)
     private Set<PracticeLocation> locations = new HashSet<>();
 
-    @OneToMany(mappedBy = "therapist", fetch = FetchType.LAZY,cascade = CascadeType.PERSIST)
+    //Eager loading is needed for creating an Appointment Slots
+
+    @OneToMany(mappedBy = "therapist", fetch = FetchType.EAGER,cascade = CascadeType.PERSIST)
     @Setter(AccessLevel.NONE)
     private Set<AvailabilityRule> availabilityRules = new HashSet<>();
 

@@ -111,6 +111,7 @@ class PracticeLocationServiceTest {
                 location.getBuildingNumber(),
                 location.getUnitNumber(),
                 location.getPostalCode(),
-                location.getPhoneNumber());
+                location.getPhoneNumber(),
+                location.getCreatedAt());
     }
 }
